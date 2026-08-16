@@ -230,7 +230,7 @@ func (s *BookingService) classify(d *store.StoreData, sl domain.Slot, lockAt tim
 // commitAllocation locks the chosen window and rolls back any displaced
 // holders, sending them to the waitlist with a conflict alarm.
 func (s *BookingService) commitAllocation(d *store.StoreData, bk *domain.BookingOrder, window []domain.Slot, lockAt time.Time, displaced []string) {
-	bk.Assignments = make([]domain.SlotAssignment, len(window))
+	bk.Assignments = make([]domain.SlotAssignment, 0, len(window))
 	for i, sl := range window {
 		cargo := bk.Cargos[i]
 		updated := sl
