@@ -1,0 +1,10 @@
+.git
+.gitignore
+*.md
+Dockerfile
+.dockerignore
+*_test.go
+**/*_test.go
+*.tmp
+*.tmp
+snapshot.json
